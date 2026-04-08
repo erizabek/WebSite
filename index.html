@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SULY SHOP | Премиальная женская одежда по Казахстану</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f8ff;
+      --surface: #ffffff;
+      --text: #1f2533;
+      --muted: #6d7382;
+      --border: #e9ebf3;
+      --accent-a: #a855f7;
+      --accent-b: #ec4899;
+      --accent-c: #f97316;
+      --grad: linear-gradient(120deg, var(--accent-a), var(--accent-b) 52%, var(--accent-c));
+      --shadow: 0 18px 40px rgba(39, 32, 75, 0.09);
+      --radius: 20px;
+      --container: min(1180px, 92%);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Manrope", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    section { padding: 90px 0; position: relative; }
+    .container { width: var(--container); margin-inline: auto; }
+    .muted { color: var(--muted); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: 700ms ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-size: 15px;
+    }
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: saturate(1.1); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #d9dce8;
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: #bfc5d9; transform: translateY(-2px); }
+    .chip-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 700;
+      color: #6a6f84;
+      margin-bottom: 12px;
+    }
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(220, 224, 236, 0.6);
+      box-shadow: 0 8px 20px rgba(55, 58, 95, 0.06);
+    }
+    nav {
+      width: var(--container);
+      margin-inline: auto;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+    .logo span { color: #111; }
+    .logo .gradient-text { margin-left: 3px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-weight: 600;
+      color: #4f566a;
+    }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid #dde1ee;
+      border-radius: 999px;
+      padding: 3px;
+      background: #fff;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #596177;
+      transition: .2s;
+    }
+    .lang-switch button.active {
+      color: #fff;
+      background: var(--grad);
+    }
+    .burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid #dde1ee;
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      align-items: center;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(168, 85, 247, 0.10), transparent 26%),
+        radial-gradient(circle at 88% 86%, rgba(236, 72, 153, 0.09), transparent 28%),
+        var(--bg);
+      overflow: hidden;
+    }
+    .dot-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(#d9dced 0.8px, transparent 0.8px);
+      background-size: 26px 26px;
+      opacity: .45;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 45%, #000 65%, transparent 100%);
+      mask-image: radial-gradient(ellipse 70% 62% at 50% 45%, #000 65%, transparent 100%);
+    }
+    .hero-grid {
+      width: var(--container);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 56px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #e5e8f2;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5f657a;
+      box-shadow: 0 6px 16px rgba(74, 74, 116, 0.08);
+    }
+    .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      to { box-shadow: 0 0 0 13px rgba(45, 212, 191, 0); }
+    }
+    h1 {
+      font-size: clamp(36px, 5.8vw, 68px);
+      line-height: 1.05;
+      margin: 18px 0 16px;
+      letter-spacing: -.02em;
+    }
+    .hero p { font-size: 18px; color: #5f667c; max-width: 640px; margin: 0 0 22px; }
+    .checks {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+    .checks li {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #42495f;
+      font-weight: 600;
+    }
+    .check {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: linear-gradient(120deg, #e9d5ff, #fce7f3);
+      color: #8b34f2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .avatars {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #596177;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .avatar-stack { display: inline-flex; }
+    .avatar-stack span {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2px solid #fff;
+      margin-left: -8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 11px; font-weight: 700;
+      background: var(--grad);
+    }
+    .avatar-stack span:first-child { margin-left: 0; }
+    .hero-media { position: relative; }
+    .blob {
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(236,72,153,.34), rgba(168,85,247,.18), transparent 67%);
+      filter: blur(30px);
+      top: 6%;
+      left: 14%;
+      z-index: 0;
+    }
+    .photo-frame {
+      position: relative;
+      border-radius: 34px;
+      padding: 2px;
+      background: var(--grad);
+      box-shadow: var(--shadow);
+      z-index: 1;
+    }
+    .photo-frame img {
+      width: 100%;
+      max-height: 700px;
+      object-fit: cover;
+      border-radius: 32px;
+    }
+    .float-card {
+      position: absolute;
+      right: -16px;
+      bottom: 28px;
+      background: #fff;
+      border: 1px solid #eceff6;
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 14px 16px;
+      z-index: 3;
+      min-width: 180px;
+    }
+    .float-card .metric {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .marquee {
+      border-block: 1px solid #eceff7;
+      background: #fafbff;
+      padding: 18px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 56px;
+      min-width: 100%;
+      animation: run 18s linear infinite;
+      color: #a0a6ba;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    @keyframes run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .section-head { text-align: center; margin-bottom: 40px; }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 46px);
+      letter-spacing: -.02em;
+    }
+    .section-head p { margin: 0 auto; max-width: 680px; color: #697085; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #eceff7;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(57, 62, 95, 0.07);
+      transition: .28s ease;
+    }
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 40px rgba(168,85,247,.21);
+    }
+    .icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f3e8ff, #ffe4f0);
+      color: #9a3af0;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 20px; }
+    .card p { margin: 0; color: #667086; }
+
+    .stats {
+      background: var(--grad);
+      color: #fff;
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 20px 44px rgba(203, 67, 167, 0.33);
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: clamp(32px, 4vw, 52px); font-weight: 800; line-height: 1; }
+    .stat-label { opacity: .92; margin-top: 8px; font-weight: 600; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 42px;
+      left: 15%;
+      right: 15%;
+      border-top: 2px dashed rgba(182, 95, 244, 0.45);
+      z-index: 0;
+    }
+    .step {
+      background: #fff;
+      border: 1px solid #eceff7;
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: var(--grad);
+    }
+
+    .quote::before {
+      content: "“";
+      display: block;
+      font-size: 56px;
+      line-height: .8;
+      margin-bottom: 10px;
+      color: #bd5cf5;
+      font-weight: 800;
+    }
+    .review-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      color: #70788f;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .stars { color: #f59e0b; letter-spacing: 1px; }
+
+    .billing {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+    .toggle {
+      background: #fff;
+      border: 1px solid #e2e6f2;
+      border-radius: 999px;
+      padding: 4px;
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+    .toggle button {
+      border: 0;
+      background: transparent;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #5b6378;
+    }
+    .toggle button.active { color: #fff; background: var(--grad); }
+    .discount {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #9d2df3;
+      background: #f5e8ff;
+      margin-left: 8px;
+      font-size: 12px;
+    }
+    .pricing-card { position: relative; }
+    .pricing-card.popular {
+      background: var(--grad);
+      color: #fff;
+      transform: translateY(-8px);
+      border: 0;
+    }
+    .pricing-card.popular p,
+    .pricing-card.popular .muted { color: rgba(255, 255, 255, 0.9); }
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: #fff;
+      color: #8f30ed;
+      font-weight: 800;
+      font-size: 12px;
+      border-radius: 999px;
+      padding: 6px 11px;
+    }
+    .price {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      margin: 12px 0 8px;
+    }
+    .price span { font-size: 16px; font-weight: 600; }
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 20px;
+      display: grid;
+      gap: 9px;
+      color: inherit;
+    }
+
+    .faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: 14px; }
+    .faq-item {
+      border: 1px solid #e9edf7;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color: #2a3041;
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+      color: #657089;
+      padding: 0 20px;
+    }
+    .faq-item.open .faq-a { padding: 0 20px 18px; max-height: 180px; }
+
+    .cta {
+      background: var(--grad);
+      color: #fff;
+      border-radius: 28px;
+      padding: 46px;
+      display: grid;
+      gap: 18px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(222, 76, 155, 0.34);
+    }
+    .cta h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); }
+    .cta-form {
+      margin: 0 auto;
+      width: min(620px, 100%);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      padding: 8px;
+    }
+    .cta-form input {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+    .cta-form input::placeholder { color: rgba(255,255,255,.84); }
+    .cta-form .btn { border-radius: 12px; background: #fff; color: #8f30ea; }
+
+    footer {
+      background: #f0f2f8;
+      margin-top: 90px;
+      border-top: 1px solid #e1e5f0;
+    }
+    .footer-grid {
+      width: var(--container);
+      margin-inline: auto;
+      padding: 46px 0 24px;
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.1fr repeat(3, 1fr);
+    }
+    footer h4 { margin: 0 0 10px; }
+    footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      color: #646c82;
+    }
+    .social { display: flex; gap: 10px; margin-top: 10px; }
+    .social a {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      border: 1px solid #d8deef;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #5f6780;
+      transition: .25s;
+    }
+    .social a:hover { border-color: transparent; background: var(--grad); color: #fff; }
+    .copy {
+      width: var(--container);
+      margin-inline: auto;
+      padding: 16px 0 22px;
+      border-top: 1px solid #dde3f1;
+      color: #7b8399;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-3, .grid-4, .steps, .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-grid { gap: 28px; }
+      .steps::before { display: none; }
+    }
+    @media (max-width: 760px) {
+      .nav-links {
+        position: fixed;
+        inset: 76px 0 auto 0;
+        background: rgba(255,255,255,.98);
+        border-bottom: 1px solid #e5e8f3;
+        box-shadow: 0 20px 30px rgba(59,65,99,.09);
+        padding: 16px var(--container);
+        display: grid;
+        gap: 12px;
+        transform: translateY(-120%);
+        transition: .25s;
+      }
+      .nav-links.open { transform: translateY(0); }
+      .burger { display: inline-flex; }
+      .hero-grid, .grid-3, .grid-4, .steps, .footer-grid, .cta-form { grid-template-columns: 1fr; }
+      .float-card { right: 10px; }
+      .cta { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav>
+      <a class="logo" href="#"><span>SULY</span> <span class="gradient-text">SHOP</span></a>
+      <div class="nav-links" id="mobileMenu">
+        <a href="#about" data-i18n="nav_about"></a>
+        <a href="#benefits" data-i18n="nav_benefits"></a>
+        <a href="#reviews" data-i18n="nav_reviews"></a>
+        <a href="#pricing" data-i18n="nav_pricing"></a>
+        <a href="#faq" data-i18n="nav_faq"></a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch">
+          <button class="active" data-lang-btn="ru">RU</button>
+          <button data-lang-btn="kz">KZ</button>
+        </div>
+        <button class="burger" id="burgerBtn">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <section class="hero" id="about">
+    <div class="dot-grid"></div>
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="hero-badge"><span class="pulse"></span><span data-i18n="hero_badge"></span></div>
+        <h1 data-i18n="hero_title"></h1>
+        <p data-i18n="hero_subtitle"></p>
+        <ul class="checks">
+          <li><span class="check">✓</span><span data-i18n="hero_b1"></span></li>
+          <li><span class="check">✓</span><span data-i18n="hero_b2"></span></li>
+          <li><span class="check">✓</span><span data-i18n="hero_b3"></span></li>
+        </ul>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-i18n="hero_cta1"></button>
+          <button class="btn btn-secondary" data-i18n="hero_cta2"></button>
+        </div>
+        <div class="avatars">
+          <div class="avatar-stack"><span>AK</span><span>NS</span><span>ZR</span><span>DM</span></div>
+          <span data-i18n="hero_clients"></span>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <div class="blob"></div>
+        <div class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=980&q=80" alt="SULY SHOP fashion" />
+        </div>
+        <div class="float-card">
+          <div class="metric">4.9 ★</div>
+          <div class="muted" data-i18n="hero_metric"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="marquee">
+    <div class="marquee-track">
+      <span>ZARA</span><span>MANGO</span><span>LOVE REPUBLIC</span><span>12 STOREEZ</span><span>LC WAIKIKI</span><span>KOTON</span><span>OYSHO</span><span>H&M</span>
+      <span>ZARA</span><span>MANGO</span><span>LOVE REPUBLIC</span><span>12 STOREEZ</span><span>LC WAIKIKI</span><span>KOTON</span><span>OYSHO</span><span>H&M</span>
+    </div>
+  </section>
+
+  <section id="benefits">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="chip-title" data-i18n="benefits_chip"></div>
+        <h2 data-i18n="benefits_title"></h2>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal"><div class="icon-circle">✦</div><h3 data-i18n="ben1_t"></h3><p data-i18n="ben1_d"></p></article>
+        <article class="card reveal"><div class="icon-circle">✓</div><h3 data-i18n="ben2_t"></h3><p data-i18n="ben2_d"></p></article>
+        <article class="card reveal"><div class="icon-circle">⚑</div><h3 data-i18n="ben3_t"></h3><p data-i18n="ben3_d"></p></article>
+        <article class="card reveal"><div class="icon-circle">⚡</div><h3 data-i18n="ben4_t"></h3><p data-i18n="ben4_d"></p></article>
+        <article class="card reveal"><div class="icon-circle">◌</div><h3 data-i18n="ben5_t"></h3><p data-i18n="ben5_d"></p></article>
+        <article class="card reveal"><div class="icon-circle">❤</div><h3 data-i18n="ben6_t"></h3><p data-i18n="ben6_d"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="stats reveal grid-4">
+        <div class="stat-item"><div class="stat-num" data-count="1200">0</div><div class="stat-label" data-i18n="stat1"></div></div>
+        <div class="stat-item"><div class="stat-num" data-count="97">0</div><div class="stat-label" data-i18n="stat2"></div></div>
+        <div class="stat-item"><div class="stat-num" data-count="48">0</div><div class="stat-label" data-i18n="stat3"></div></div>
+        <div class="stat-item"><div class="stat-num" data-count="24">0</div><div class="stat-label" data-i18n="stat4"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="chip-title" data-i18n="steps_chip"></div>
+        <h2 data-i18n="steps_title"></h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal"><div class="step-num">1</div><h3 data-i18n="step1_t"></h3><p class="muted" data-i18n="step1_d"></p></article>
+        <article class="step reveal"><div class="step-num">2</div><h3 data-i18n="step2_t"></h3><p class="muted" data-i18n="step2_d"></p></article>
+        <article class="step reveal"><div class="step-num">3</div><h3 data-i18n="step3_t"></h3><p class="muted" data-i18n="step3_d"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="chip-title" data-i18n="reviews_chip"></div>
+        <h2 data-i18n="reviews_title"></h2>
+      </div>
+      <div class="grid-3">
+        <article class="card quote reveal"><p data-i18n="rev1_t"></p><div class="review-bottom"><span>AS</span><span class="stars">★★★★★</span></div></article>
+        <article class="card quote reveal"><p data-i18n="rev2_t"></p><div class="review-bottom"><span>DM</span><span class="stars">★★★★★</span></div></article>
+        <article class="card quote reveal"><p data-i18n="rev3_t"></p><div class="review-bottom"><span>NG</span><span class="stars">★★★★★</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="chip-title" data-i18n="pricing_chip"></div>
+        <h2 data-i18n="pricing_title"></h2>
+      </div>
+      <div class="billing reveal">
+        <div class="toggle">
+          <button class="active" data-billing="month" data-i18n="bill_m"></button>
+          <button data-billing="year" data-i18n="bill_y"></button>
+        </div>
+        <span class="discount" data-i18n="bill_discount"></span>
+      </div>
+      <div class="grid-3">
+        <article class="card pricing-card reveal">
+          <h3 data-i18n="plan1_t"></h3>
+          <div class="price"><span data-price-month="12900" data-price-year="10900">12 900</span> ₸<span data-i18n="per_m"></span></div>
+          <p class="muted" data-i18n="plan1_d"></p>
+          <ul class="features">
+            <li data-i18n="plan1_f1"></li><li data-i18n="plan1_f2"></li><li data-i18n="plan1_f3"></li>
+          </ul>
+          <button class="btn btn-secondary" data-i18n="choose"></button>
+        </article>
+        <article class="card pricing-card popular reveal">
+          <span class="popular-badge" data-i18n="popular"></span>
+          <h3 data-i18n="plan2_t"></h3>
+          <div class="price"><span data-price-month="19900" data-price-year="16900">19 900</span> ₸<span data-i18n="per_m"></span></div>
+          <p data-i18n="plan2_d"></p>
+          <ul class="features">
+            <li data-i18n="plan2_f1"></li><li data-i18n="plan2_f2"></li><li data-i18n="plan2_f3"></li>
+          </ul>
+          <button class="btn" style="background:#fff;color:#8f30ea" data-i18n="choose"></button>
+        </article>
+        <article class="card pricing-card reveal">
+          <h3 data-i18n="plan3_t"></h3>
+          <div class="price"><span data-price-month="29900" data-price-year="24900">29 900</span> ₸<span data-i18n="per_m"></span></div>
+          <p class="muted" data-i18n="plan3_d"></p>
+          <ul class="features">
+            <li data-i18n="plan3_f1"></li><li data-i18n="plan3_f2"></li><li data-i18n="plan3_f3"></li>
+          </ul>
+          <button class="btn btn-secondary" data-i18n="choose"></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="chip-title">FAQ</div>
+        <h2 data-i18n="faq_title"></h2>
+      </div>
+      <div class="faq-list">
+        <article class="faq-item reveal"><button class="faq-q"><span data-i18n="faq1_q"></span><span>＋</span></button><div class="faq-a"><p data-i18n="faq1_a"></p></div></article>
+        <article class="faq-item reveal"><button class="faq-q"><span data-i18n="faq2_q"></span><span>＋</span></button><div class="faq-a"><p data-i18n="faq2_a"></p></div></article>
+        <article class="faq-item reveal"><button class="faq-q"><span data-i18n="faq3_q"></span><span>＋</span></button><div class="faq-a"><p data-i18n="faq3_a"></p></div></article>
+        <article class="faq-item reveal"><button class="faq-q"><span data-i18n="faq4_q"></span><span>＋</span></button><div class="faq-a"><p data-i18n="faq4_a"></p></div></article>
+        <article class="faq-item reveal"><button class="faq-q"><span data-i18n="faq5_q"></span><span>＋</span></button><div class="faq-a"><p data-i18n="faq5_a"></p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta reveal">
+        <h2 data-i18n="cta_title"></h2>
+        <p data-i18n="cta_text"></p>
+        <form class="cta-form">
+          <input type="email" data-i18n-ph="cta_ph" />
+          <button class="btn" type="button" data-i18n="cta_btn"></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#"><span>SULY</span> <span class="gradient-text">SHOP</span></a>
+        <p class="muted" data-i18n="foot_desc"></p>
+        <div class="social"><a href="#">in</a><a href="#">ig</a><a href="#">tt</a></div>
+      </div>
+      <div><h4 data-i18n="foot_nav"></h4><ul><li data-i18n="nav_about"></li><li data-i18n="nav_benefits"></li><li data-i18n="nav_reviews"></li></ul></div>
+      <div><h4 data-i18n="foot_cat"></h4><ul><li data-i18n="foot_cat1"></li><li data-i18n="foot_cat2"></li><li data-i18n="foot_cat3"></li></ul></div>
+      <div><h4 data-i18n="foot_contact"></h4><ul><li>+7 707 777 22 11</li><li>hello@sulyshop.kz</li><li>Алматы, Казахстан</li></ul></div>
+    </div>
+    <div class="copy">© 2026 SULY SHOP. <span data-i18n="copy"></span></div>
+  </footer>
+
+  <script>
+    const i18n = {
+      ru: {
+        nav_about: "О бренде", nav_benefits: "Преимущества", nav_reviews: "Отзывы", nav_pricing: "Тарифы", nav_faq: "FAQ",
+        hero_badge: "Новая коллекция весна-лето 2026",
+        hero_title: 'Премиальная женская <span class="gradient-text">одежда</span> с доставкой по всему Казахстану',
+        hero_subtitle: "SULY SHOP подбирает образы, которые подчёркивают статус и индивидуальность.\nТолько актуальные модели, идеальная посадка и сервис уровня luxury.",
+        hero_b1: "Тщательно отобранные бренды и ткани",
+        hero_b2: "Быстрая доставка 24-48 часов по РК",
+        hero_b3: "Бесплатная консультация стилиста",
+        hero_cta1: "Подобрать образ", hero_cta2: "Смотреть каталог", hero_clients: "1200+ довольных клиентов",
+        hero_metric: "Средняя оценка сервиса по отзывам",
+        benefits_chip: "Почему выбирают нас", benefits_title: "Созданы для женщин, которые ценят стиль и качество",
+        ben1_t: "Премиальный ассортимент", ben1_d: "Коллекции от трендовых брендов с акцентом на качество и посадку.",
+        ben2_t: "Гарантия размера", ben2_d: "Если не подошло - бесплатный обмен в течение 14 дней.",
+        ben3_t: "Стиль под задачу", ben3_d: "Подберем капсулу для офиса, путешествий, мероприятий и everyday.",
+        ben4_t: "Экспресс-доставка", ben4_d: "Отправка в день заказа по Алматы и на следующий день по РК.",
+        ben5_t: "Онлайн-примерка", ben5_d: "Видео-консультация с рекомендациями по фигуре и цветотипу.",
+        ben6_t: "Лояльность и бонусы", ben6_d: "Персональные скидки и ранний доступ к новым дропам.",
+        stat1: "клиентов по Казахстану", stat2: "повторных заказов", stat3: "городов с доставкой", stat4: "часа средняя отправка",
+        steps_chip: "Как это работает", steps_title: "Три шага до вашего идеального образа",
+        step1_t: "Оставьте заявку", step1_d: "Напишите размер, стиль и бюджет - менеджер свяжется в течение 10 минут.",
+        step2_t: "Получите подборку", step2_d: "Стилист отправит 5-7 актуальных комплектов с фото и рекомендациями.",
+        step3_t: "Оформите доставку", step3_d: "Подтвердите выбранные позиции и получите заказ максимально быстро.",
+        reviews_chip: "Отзывы", reviews_title: "Нас рекомендуют подругам и коллегам",
+        rev1_t: "Заказала капсулу на работу, и каждый образ сел идеально. Уровень сервиса как в бутике.",
+        rev2_t: "Очень аккуратная упаковка, быстрая доставка в Астану и внимание к деталям. Точно вернусь ещё.",
+        rev3_t: "Люблю, что здесь не просто продают вещи, а реально помогают выглядеть дорого и уместно.",
+        pricing_chip: "Тарифы", pricing_title: "Выберите удобный формат стилизации",
+        bill_m: "Месяц", bill_y: "Год", bill_discount: "Скидка до 15%", per_m: "/мес",
+        plan1_t: "Start", plan1_d: "Для обновления базового гардероба",
+        plan1_f1: "1 персональная подборка", plan1_f2: "Чат-поддержка 5/2", plan1_f3: "Приоритетная доставка",
+        plan2_t: "Premium", plan2_d: "Оптимальный выбор для стильной капсулы",
+        plan2_f1: "3 подборки в месяц", plan2_f2: "Личный стилист", plan2_f3: "Бесплатный обмен и возврат",
+        plan3_t: "Signature", plan3_d: "Полный fashion-консьерж сервис",
+        plan3_f1: "Неограниченные подборки", plan3_f2: "VIP-доставка день в день", plan3_f3: "Закрытые коллекции",
+        choose: "Выбрать тариф", popular: "Популярный",
+        faq_title: "Часто задаваемые вопросы",
+        faq1_q: "Как подобрать правильный размер онлайн?", faq1_a: "Мы используем расширенную таблицу размеров и уточняем параметры перед отправкой.",
+        faq2_q: "Сколько занимает доставка по Казахстану?", faq2_a: "В среднем 1-3 дня. По Алматы возможна доставка в день заказа.",
+        faq3_q: "Можно ли вернуть или обменять товар?", faq3_a: "Да, в течение 14 дней при сохранении товарного вида и бирок.",
+        faq4_q: "Есть ли оригинальные бренды?", faq4_a: "Да, мы работаем только с проверенными поставщиками и официальными коллекциями.",
+        faq5_q: "Как получить помощь стилиста?", faq5_a: "После заявки вы получаете персональную консультацию в WhatsApp или Telegram.",
+        cta_title: "Получите персональную подборку уже сегодня",
+        cta_text: "Оставьте email и мы отправим гид по трендам + индивидуальное предложение.",
+        cta_ph: "Введите ваш email", cta_btn: "Получить предложение",
+        foot_desc: "Премиальная женская одежда с доставкой по всему Казахстану.",
+        foot_nav: "Навигация", foot_cat: "Категории", foot_cat1: "Платья", foot_cat2: "Костюмы", foot_cat3: "Верхняя одежда",
+        foot_contact: "Контакты", copy: "Все права защищены."
+      },
+      kz: {
+        nav_about: "Бренд туралы", nav_benefits: "Артықшылықтар", nav_reviews: "Пікірлер", nav_pricing: "Тарифтер", nav_faq: "FAQ",
+        hero_badge: "Жаңа көктем-жаз 2026 топтамасы",
+        hero_title: 'Қазақстан бойынша жеткізілетін премиум әйелдер <span class="gradient-text">киімі</span>',
+        hero_subtitle: "SULY SHOP сіздің мәртебеңізді және даралығыңызды айқындайтын образ ұсынады.\nТек өзекті модельдер, мінсіз қоным және luxury деңгейдегі сервис.",
+        hero_b1: "Іріктелген брендтер мен сапалы маталар",
+        hero_b2: "ҚР бойынша 24-48 сағатта жылдам жеткізу",
+        hero_b3: "Стилисттің тегін кеңесі",
+        hero_cta1: "Образ таңдау", hero_cta2: "Каталогты көру", hero_clients: "1200+ риза клиент",
+        hero_metric: "Қызмет сапасының орташа бағасы",
+        benefits_chip: "Неге біз", benefits_title: "Стиль мен сапаны бағалайтын әйелдер үшін",
+        ben1_t: "Премиум ассортимент", ben1_d: "Трендтегі брендтердің сапа мен қонымға басымдық берген топтамалары.",
+        ben2_t: "Өлшем кепілдігі", ben2_d: "Өлшем сәйкес келмесе - 14 күн ішінде тегін айырбастау.",
+        ben3_t: "Мақсатқа сай стиль", ben3_d: "Кеңсе, сапар, іс-шара және күнделікті образға капсула жасаймыз.",
+        ben4_t: "Экспресс жеткізу", ben4_d: "Алматыда сол күні, өңірлерге келесі күні жіберу.",
+        ben5_t: "Онлайн fitting", ben5_d: "Видео-кеңес және фигура мен түс типіне сай ұсыныстар.",
+        ben6_t: "Бонустар жүйесі", ben6_d: "Жеке жеңілдіктер мен жаңа дропқа ерте қолжетімділік.",
+        stat1: "Қазақстан бойынша клиент", stat2: "қайта тапсырыс", stat3: "жеткізілетін қала", stat4: "сағатта орташа жөнелту",
+        steps_chip: "Қалай жұмыс істейді", steps_title: "Идеал образға 3 қадам",
+        step1_t: "Өтінім қалдырыңыз", step1_d: "Өлшем, стиль және бюджет жазыңыз - менеджер 10 минутта хабарласады.",
+        step2_t: "Подборка алыңыз", step2_d: "Стилист 5-7 өзекті комплекті фото және кеңеспен жібереді.",
+        step3_t: "Жеткізуді рәсімдеңіз", step3_d: "Таңдалған позицияны растаңыз және тез арада алыңыз.",
+        reviews_chip: "Пікірлер", reviews_title: "Бізді құрбылар мен әріптестер ұсынады",
+        rev1_t: "Жұмысқа капсула алдым, барлық образ мінсіз отырды. Сервис деңгейі бутикпен бірдей.",
+        rev2_t: "Қаптамасы ұқыпты, Астанаға жеткізу өте жылдам, детальға көңіл бөледі.",
+        rev3_t: "Мұнда тек киім сатпайды, шынымен қымбат әрі үйлесімді көрінуге көмектеседі.",
+        pricing_chip: "Тарифтер", pricing_title: "Өзіңізге ыңғайлы форматты таңдаңыз",
+        bill_m: "Ай", bill_y: "Жыл", bill_discount: "15%-ға дейін жеңілдік", per_m: "/ай",
+        plan1_t: "Start", plan1_d: "Базалық гардеробты жаңартуға",
+        plan1_f1: "1 жеке подборка", plan1_f2: "5/2 чат қолдау", plan1_f3: "Басым жеткізу",
+        plan2_t: "Premium", plan2_d: "Стильді капсула үшін ең тиімді",
+        plan2_f1: "Айына 3 подборка", plan2_f2: "Жеке стилист", plan2_f3: "Тегін айырбас және қайтарым",
+        plan3_t: "Signature", plan3_d: "Толық fashion-консьерж қызметі",
+        plan3_f1: "Шексіз подборка", plan3_f2: "VIP сол күнгі жеткізу", plan3_f3: "Жабық коллекциялар",
+        choose: "Тариф таңдау", popular: "Танымал",
+        faq_title: "Жиі қойылатын сұрақтар",
+        faq1_q: "Онлайн дұрыс өлшемді қалай таңдаймын?", faq1_a: "Жетілдірілген өлшем кестесін қолданамыз және тапсырыс алдында параметрді нақтылаймыз.",
+        faq2_q: "Қазақстан бойынша жеткізу қанша күн?", faq2_a: "Орташа 1-3 күн. Алматыда сол күні жеткізу мүмкін.",
+        faq3_q: "Тауарды қайтаруға не ауыстыруға бола ма?", faq3_a: "Иә, 14 күн ішінде тауарлық түрі мен биркасы сақталса болады.",
+        faq4_q: "Брендтер түпнұсқа ма?", faq4_a: "Иә, тек сенімді жеткізушілер және ресми коллекциялармен жұмыс істейміз.",
+        faq5_q: "Стилист кеңесін қалай аламын?", faq5_a: "Өтінімнен кейін WhatsApp не Telegram арқылы жеке кеңес беріледі.",
+        cta_title: "Бүгін жеке подборка алыңыз",
+        cta_text: "Email қалдырыңыз - тренд гид пен жеке ұсыныс жібереміз.",
+        cta_ph: "Email енгізіңіз", cta_btn: "Ұсынысты алу",
+        foot_desc: "Қазақстан бойынша жеткізілетін премиум әйелдер киімі.",
+        foot_nav: "Навигация", foot_cat: "Санаттар", foot_cat1: "Көйлектер", foot_cat2: "Костюмдер", foot_cat3: "Сырт киім",
+        foot_contact: "Байланыс", copy: "Барлық құқық қорғалған."
+      }
+    };
+
+    let currentLang = "ru";
+    const nodes = document.querySelectorAll("[data-i18n]");
+    const phNodes = document.querySelectorAll("[data-i18n-ph]");
+    const langButtons = document.querySelectorAll("[data-lang-btn]");
+    const billingButtons = document.querySelectorAll("[data-billing]");
+    const burgerBtn = document.getElementById("burgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    function applyI18n(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "ru" ? "ru" : "kk";
+      nodes.forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) el.innerHTML = i18n[lang][key].replace("\n", "<br>");
+      });
+      phNodes.forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (i18n[lang][key]) el.placeholder = i18n[lang][key];
+      });
+      langButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.langBtn === lang));
+    }
+    applyI18n("ru");
+
+    langButtons.forEach(btn => btn.addEventListener("click", () => applyI18n(btn.dataset.langBtn)));
+
+    burgerBtn.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    mobileMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => mobileMenu.classList.remove("open")));
+
+    const reveals = document.querySelectorAll(".reveal");
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.17 });
+    reveals.forEach(el => revealObs.observe(el));
+
+    const statNums = document.querySelectorAll(".stat-num");
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+        const plus = target >= 100 ? "+" : "";
+        let n = 0;
+        const step = Math.max(1, Math.ceil(target / 55));
+        const timer = setInterval(() => {
+          n += step;
+          if (n >= target) {
+            el.textContent = target + plus;
+            clearInterval(timer);
+          } else {
+            el.textContent = n + plus;
+          }
+        }, 28);
+        countObs.unobserve(el);
+      });
+    }, { threshold: .45 });
+    statNums.forEach(el => countObs.observe(el));
+
+    document.querySelectorAll(".faq-item").forEach(item => {
+      item.querySelector(".faq-q").addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+
+    billingButtons.forEach(btn => btn.addEventListener("click", () => {
+      billingButtons.forEach(b => b.classList.toggle("active", b === btn));
+      const mode = btn.dataset.billing;
+      document.querySelectorAll("[data-price-month]").forEach(p => {
+        const raw = mode === "year" ? p.dataset.priceYear : p.dataset.priceMonth;
+        p.textContent = Number(raw).toLocaleString("ru-RU");
+      });
+    }));
+  </script>
+</body>
+</html>
