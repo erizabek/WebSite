@@ -1,0 +1,1 @@
+{"name":"santek-store","private":true,"scripts":{"dev":"concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\"","install:all":"npm --prefix server install && npm --prefix client install","db:push":"npm --prefix server run db:push","db:seed":"npm --prefix server run db:seed","build":"npm --prefix client run build"},"devDependencies":{"concurrently":"^9.1.2"}}
